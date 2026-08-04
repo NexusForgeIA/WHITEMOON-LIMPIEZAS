@@ -41,18 +41,23 @@ más un bloque **FAQ + Contacto** al final (ver nota abajo).
 
 ## Imágenes
 
-Las 35 fotos vienen de **Unsplash** (licencia libre), servidas desde
-`images.unsplash.com` con parámetros de tamaño. En el HTML hay un comentario
-`<!-- [IMG_XXX] -->` justo antes de cada `<img>` para localizar cada hueco.
+Las 35 fotos son de stock con licencia libre: **26 de Unsplash** (hero, marquee
+y decoraciones) y **9 de Pexels** (las tres cards de "Nuestro trabajo"). En el
+HTML hay un comentario `<!-- [IMG_XXX] -->` justo antes de cada `<img>` para
+localizar cada hueco.
 
-| Token | Foto | Parámetros |
+| Token | Origen | Parámetros |
 |---|---|---|
-| `[IMG_HERO]` | A · aspirando tapicería | `w=1040` → 1040×693 |
-| `[IMG_MARQUEE_1..21]` | A→L en bucle | `w=840&h=540&fit=crop` |
-| `[IMG_DECO_1..4]` | H, C, J, I | `w=440&h=440&fit=crop` |
-| `[IMG_P1_A/B/C]` | B, D, E | `w=1000&fit=crop` |
-| `[IMG_P2_A/B/C]` | A, G, F | `w=1000&fit=crop` |
-| `[IMG_P3_A/B/C]` | C, I, J | `w=1000&fit=crop` |
+| `[IMG_HERO]` | Unsplash · aspirando tapicería | `w=1040` → 1040×693 |
+| `[IMG_MARQUEE_1..21]` | Unsplash · A→L en bucle | `w=840&h=540&fit=crop` |
+| `[IMG_DECO_1..4]` | Unsplash · botes, sprays y paños | `w=440&h=440&fit=crop` |
+| `[IMG_P1_A/B/C]` | Pexels · alfombras | `w=940&h=460` · `940×676` · `1420×1160` |
+| `[IMG_P2_A/B/C]` | Pexels · sofás | idem |
+| `[IMG_P3_A/B/C]` | Pexels · colchones | idem |
+
+Los tamaños de las cards son el doble del hueco real en escritorio
+(`case__a` 472×230, `case__b` 472×338, `case__c` 708×580), así que se ven
+nítidas en pantallas retina sin descargar de más. Todas con `object-fit: cover`.
 
 Todas con `width`/`height` **reales** declarados (evita saltos de layout) y
 `loading="lazy"` salvo el hero. Los `alt` describen lo que la foto muestra de
