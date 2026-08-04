@@ -73,7 +73,8 @@ reservado* de la web y en `llms.txt`.
 
 Crédito de portfolio a la izquierda de la barra: emblema (`<picture>` con WebP
 principal y PNG de fallback) más el wordmark "WhiteMoon" como texto en Kanit
-600 `#D7E2EA`. El conjunto enlaza a `https://whitemoon.es` en pestaña nueva.
+600 `#D7E2EA`. El conjunto enlaza a `#top`, que vuelve al inicio de la propia
+web. **No** se usa `/`: en GitHub Pages la raíz sale del subdirectorio del repo.
 
 Los ficheros originales traían el emblema en la esquina superior de un lienzo
 de 203×260 con el resto transparente, así que a `height: 44px` la marca se
@@ -167,8 +168,8 @@ que quitar también el nodo `FAQPage` del JSON-LD.
 ## Personalizar para un cliente real
 
 1. **Marca** — buscar y reemplazar `WhiteMoon` en `index.html`, `llms.txt` y la
-   constante `EMPRESA` de `assets/js/lead.js`. Ojo: el emblema del navbar y el
-   enlace a whitemoon.es son el crédito de la agencia, no la marca del cliente.
+   constante `EMPRESA` de `assets/js/lead.js`, y sustituir los dos ficheros
+   `assets/img/whitemoon-logo.*` por el logo del cliente.
 2. **Colores** — bloque `:root` de `assets/css/styles.css` y el degradado
    `.hero-heading`.
 3. **Contacto y mapa** — la sección `#contacto` lleva los datos **reales de

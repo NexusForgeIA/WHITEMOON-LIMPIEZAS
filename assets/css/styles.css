@@ -32,6 +32,10 @@ html, body {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Los anclas del navbar (y el logo, que vuelve a #top) se desplazan en vez
+   de saltar. Se anula más abajo con prefers-reduced-motion. */
+html { scroll-behavior: smooth; }
+
 body {
   font-family: 'Kanit', system-ui, -apple-system, sans-serif;
   color: var(--ink);
@@ -923,6 +927,7 @@ ul { list-style: none; }
 /* ============================================== MOVIMIENTO REDUCIDO === */
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: .001ms !important;
     transition-duration: .001ms !important;
