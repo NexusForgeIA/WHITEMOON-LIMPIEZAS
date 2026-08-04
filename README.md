@@ -69,6 +69,26 @@ propias fotos — sobre todo las tres cards de "Nuestro trabajo", cuyas imágene
 no son pares reales de antes y después. Está declarado en el bloque *Hueco
 reservado* de la web y en `llms.txt`.
 
+### Logo de WhiteMoon en el navbar
+
+Crédito de portfolio a la izquierda de la barra: emblema (`<picture>` con WebP
+principal y PNG de fallback) más el wordmark "WhiteMoon" como texto en Kanit
+600 `#D7E2EA`. El conjunto enlaza a `https://whitemoon.es` en pestaña nueva.
+
+Los ficheros originales traían el emblema en la esquina superior de un lienzo
+de 203×260 con el resto transparente, así que a `height: 44px` la marca se
+habría visto de ~20 px y descentrada. Están recortados a su contenido real
+(**119×124**, con 2 px de margen), así que la altura CSS es la altura visible.
+
+Alturas: 36 px móvil · 40 px desde 600 · 44 px desde 640 · 48 px desde 900 ·
+52 px desde 1024. El wordmark aparece **a partir de 900 px**: por debajo, los
+cuatro enlaces no dejan sitio. El emblema se queda siempre y su `alt` sigue
+diciendo "WhiteMoon", así que el crédito no se pierde. El wordmark visible va
+`aria-hidden` para que un lector de pantalla no diga "WhiteMoon" dos veces.
+
+En móvil (<600 px) los cuatro enlaces bajan a una segunda fila repartidos a lo
+ancho, y en pantallas de ~320 px envuelven a dos filas.
+
 ### Decoraciones de "Sobre nosotros"
 
 El diseño original pedía recortes 3D con fondo transparente. Con fotos
