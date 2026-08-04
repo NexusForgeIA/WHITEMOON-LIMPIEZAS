@@ -172,31 +172,36 @@
 
 <div class="wrapper">
 
+  <!--
+    Barra fija. Va FUERA del hero a propósito: position:sticky solo pega
+    dentro de su contenedor, así que dentro del hero dejaría de estarlo al
+    pasar de largo. Como hermana de .wrapper, acompaña toda la página.
+  -->
+  <nav class="nav" aria-label="Navegación principal"
+       data-rv style="--ry:-20px; --rdelay:0s">
+
+    <!-- Logo de la marca: vuelve al inicio de ESTA web. Se usa "#top" y no
+         "/" porque en GitHub Pages la raíz sale del subdirectorio del repo.
+         El emblema lleva el alt, y el wordmark de al lado va aria-hidden
+         para que un lector no diga "WhiteMoon" dos veces. -->
+    <a class="wm" href="#top">
+      <picture>
+        <source srcset="assets/img/whitemoon-logo.webp" type="image/webp">
+        <img src="assets/img/whitemoon-logo.png" width="119" height="124" alt="WhiteMoon">
+      </picture>
+      <span aria-hidden="true">WhiteMoon</span>
+    </a>
+
+    <div class="nav__links">
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Antes/Después</a>
+      <button type="button" data-agente>Presupuesto</button>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </nav>
+
   <!-- =================================================== 1. HERO ===== -->
   <header class="hero" id="top">
-
-    <nav class="nav" aria-label="Navegación principal"
-         data-rv style="--ry:-20px; --rdelay:0s">
-
-      <!-- Logo de la marca: vuelve al inicio de ESTA web. Se usa "#top" y no
-           "/" porque en GitHub Pages la raíz sale del subdirectorio del repo.
-           El emblema lleva el alt, y el wordmark de al lado va aria-hidden
-           para que un lector no diga "WhiteMoon" dos veces. -->
-      <a class="wm" href="#top">
-        <picture>
-          <source srcset="assets/img/whitemoon-logo.webp" type="image/webp">
-          <img src="assets/img/whitemoon-logo.png" width="119" height="124" alt="WhiteMoon">
-        </picture>
-        <span aria-hidden="true">WhiteMoon</span>
-      </a>
-
-      <div class="nav__links">
-        <a href="#servicios">Servicios</a>
-        <a href="#proyectos">Antes/Después</a>
-        <button type="button" data-agente>Presupuesto</button>
-        <a href="#contacto">Contacto</a>
-      </div>
-    </nav>
 
     <div class="hero__title">
       <h1 class="hero-heading" data-rv style="--ry:40px; --rdelay:.15s">impecable, siempre</h1>

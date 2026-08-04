@@ -69,6 +69,27 @@ propias fotos — sobre todo las tres cards de "Nuestro trabajo", cuyas imágene
 no son pares reales de antes y después. Está declarado en el bloque *Hueco
 reservado* de la web y en `llms.txt`.
 
+### Barra de navegación fija
+
+El `<nav>` va **fuera** del `<header class="hero">` a propósito: `position: sticky`
+solo pega dentro de su contenedor, así que dentro del hero dejaría de estarlo al
+pasar de largo.
+
+- `position: sticky; top: 0; z-index: 100` — por encima del contenido (que se
+  mueve entre 2 y 20) y muy por debajo del chat (2147483000), que la sigue tapando.
+- Transparente sobre el hero; pasados **40 px** de scroll gana la clase
+  `.scrolled`: fondo `rgba(8,8,13,.85)`, `backdrop-filter: blur(10px)` y borde
+  inferior con `--border`. Transición 0.2 s, anulada con `prefers-reduced-motion`.
+- `site.js` publica la **altura real** de la barra en `--nav-h`
+  (con `ResizeObserver` y tras cargar la fuente). El CSS la usa para el hueco
+  superior del hero y para el `scroll-margin-top` de las secciones con ancla,
+  de forma que ningún destino queda tapado por la barra.
+- La clase `.scrolled` se calcula desde el despachador de scroll que ya existía
+  (un solo listener pasivo agrupado en `requestAnimationFrame`).
+- Alturas: 50 px hasta 599 · 62 px a 600 · 77 px a 768 · 81 px a 900 · 85 px
+  desde 1024. En móvil los 4 enlaces se quedan en una fila y, si no caben, esa
+  fila se desplaza en horizontal: la barra nunca pasa de 64 px ni desborda.
+
 ### Logo de WhiteMoon en el navbar
 
 Crédito de portfolio a la izquierda de la barra: emblema (`<picture>` con WebP

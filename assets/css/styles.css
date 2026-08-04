@@ -12,6 +12,12 @@
   --grad-1: #646973;
   --grad-2: #BBCCD7;
   --paper: #FFFFFF;
+  --border: rgba(215, 226, 234, .18);
+
+  /* Altura real de la barra fija. site.js la mide y la sobrescribe; este
+     valor es el de reserva por si el JS no carga. Se usa para el hueco
+     superior del hero y para el scroll-margin-top de las anclas. */
+  --nav-h: 84px;
 
   /* Curva y duración por defecto de los reveals */
   --ease-rv: cubic-bezier(0.25, 0.1, 0.25, 1);
@@ -144,17 +150,45 @@ ul { list-style: none; }
   flex-direction: column;
   overflow-x: clip;
   position: relative;
+  /* Hueco para la barra fija, que ya no ocupa sitio dentro del hero */
+  padding-top: var(--nav-h);
 }
 
+/*
+ * Barra fija. z-index 100: por encima de todo el contenido (que se mueve
+ * entre 2 y 20) y muy por debajo del chat flotante (2147483000), para que
+ * el panel de Nita siga tapándola.
+ */
 .nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  padding: 1.5rem var(--px-6) 0;
-  position: relative;
-  z-index: 20;
+  padding: 0.9rem var(--px-6);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color .2s ease-out, border-color .2s ease-out,
+              backdrop-filter .2s ease-out;
 }
+
+/* A partir de ~40px de scroll la barra se despega del hero */
+.nav.scrolled {
+  background: rgba(8, 8, 13, .85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom-color: var(--border);
+}
+
+/* Las anclas del navbar no deben quedar debajo de la barra */
+.hero,
+.about,
+.services,
+.work,
+.faq,
+.contact { scroll-margin-top: var(--nav-h); }
 .nav a, .nav button {
   color: var(--ink);
   font-weight: 500;
@@ -181,7 +215,7 @@ ul { list-style: none; }
   flex: none;
 }
 .wm img {
-  height: 36px;
+  height: 32px;
   width: auto;
   display: block;
 }
@@ -742,7 +776,9 @@ ul { list-style: none; }
 /* ====================================================== BREAKPOINT 600 === */
 
 @media (min-width: 600px) {
-  .wm img { height: 40px; }
+  /* A 600px justo la barra debe seguir siendo compacta (≤64px) */
+  .nav { padding: 0.8rem var(--px-6); }
+  .wm img { height: 36px; }
   .hero__bar p { max-width: 200px; }
   .deco-tl, .deco-tr { width: 140px; }
   .deco-bl { width: 120px; }
@@ -808,7 +844,7 @@ ul { list-style: none; }
 /* =================================================== BREAKPOINT 768 (md) === */
 
 @media (min-width: 768px) {
-  .nav { padding: 2rem var(--px-10) 0; }
+  .nav { padding: 1rem var(--px-10); }
   .nav a, .nav button { font-size: 1.125rem; }
 
   .hero__title { padding-inline: var(--px-10); }
@@ -888,22 +924,31 @@ ul { list-style: none; }
 
 @media (max-width: 599px) {
   /*
-   * En móvil los 4 enlaces no caben junto al emblema y el último se salía
-   * del viewport (lo recortaba el overflow-x: clip del wrapper). Se pasan a
-   * una segunda fila, repartidos a lo ancho.
+   * Barra compacta: una sola fila para que no pase de ~56px de alto. Los 4
+   * enlaces se quedan en línea y, si no caben (a partir de ~340px hacia
+   * abajo), la propia fila se desplaza en horizontal. Así ninguno se pierde
+   * y la página nunca desborda.
    */
   .nav {
-    flex-wrap: wrap;
-    row-gap: 0.85rem;
-    gap: 0.5rem;
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+    padding: 0.55rem var(--px-6);
   }
-  .nav a, .nav button { font-size: 0.68rem; letter-spacing: .06em; }
+  .nav a, .nav button {
+    font-size: 0.62rem;
+    letter-spacing: .05em;
+    white-space: nowrap;
+  }
   .nav__links {
-    width: 100%;
-    justify-content: space-between;
-    flex-wrap: wrap;        /* en pantallas muy estrechas (~320px) caen a dos filas */
-    gap: 0.5rem 0.35rem;
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: 0.7rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
+  .nav__links::-webkit-scrollbar { display: none; }
 
   .hero__bar { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
   .hero__bar p { max-width: none; }
@@ -928,6 +973,8 @@ ul { list-style: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  /* La barra sigue cambiando de estado, pero sin transición */
+  .nav { transition: none; }
   *, *::before, *::after {
     animation-duration: .001ms !important;
     transition-duration: .001ms !important;
