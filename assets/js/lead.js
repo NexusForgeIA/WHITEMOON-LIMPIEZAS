@@ -1,5 +1,5 @@
 /*
- * lead.js — punto único de envío de leads de Nítido Limpieza.
+ * lead.js — punto único de envío de leads de WhiteMoon.
  *
  * Cada lead hace dos cosas en paralelo:
  *   1) INSERT en la tabla leads_web con la clave PUBLICABLE de Supabase.
@@ -12,13 +12,13 @@
  */
 (function () {
   "use strict";
-  if (window.NitidoLead) return;
+  if (window.WhiteMoonLead) return;
 
   var SUPABASE_URL = "https://mlaqtniujnvfxcvcourm.supabase.co";
   var SUPABASE_KEY = "sb_publishable_6no6BuOgiA_2nonTJntAuQ_DTqEgrcV";
   var NOTIFY_URL   = SUPABASE_URL + "/functions/v1/limpiezas-notify";
 
-  var EMPRESA = "Nítido Limpieza";
+  var EMPRESA = "WhiteMoon";
   var ORIGEN  = "demo-limpiezas";
   var SECTOR  = "limpieza";
 
@@ -52,10 +52,10 @@
         mensaje: mensaje
       })
     }).then(function (r) {
-      if (!r.ok) console.warn("[Nítido] leads_web:", r.status);
+      if (!r.ok) console.warn("[WhiteMoon] leads_web:", r.status);
       return r.ok;
     }).catch(function (e) {
-      console.warn("[Nítido] leads_web error:", e);
+      console.warn("[WhiteMoon] leads_web error:", e);
       return false;
     });
 
@@ -72,10 +72,10 @@
         origen: ORIGEN
       })
     }).then(function (r) {
-      if (!r.ok) console.warn("[Nítido] notify:", r.status);
+      if (!r.ok) console.warn("[WhiteMoon] notify:", r.status);
       return r.ok;
     }).catch(function (e) {
-      console.warn("[Nítido] notify error:", e);
+      console.warn("[WhiteMoon] notify error:", e);
       return false;
     });
 
@@ -89,7 +89,7 @@
     return /^[6789]\d{8}$/.test(d) ? d : "";
   }
 
-  window.NitidoLead = {
+  window.WhiteMoonLead = {
     empresa: EMPRESA,
     origen: ORIGEN,
     sector: SECTOR,

@@ -1,4 +1,4 @@
-# Nítido Limpieza
+# WhiteMoon
 
 > Servicio de limpieza profesional de alfombras, moquetas, sofás, tapicerías
 > y colchones en el noroeste de Madrid, con recogida y entrega a domicilio
@@ -7,7 +7,7 @@
 
 ## Páginas
 
-- [Nítido — Limpieza profesional](https://nexusforgeia.github.io/WHITEMOON-LIMPIEZAS/): landing única con servicios, galería de trabajos, casos antes/después y preguntas frecuentes.
+- [WhiteMoon — Limpieza profesional](https://nexusforgeia.github.io/WHITEMOON-LIMPIEZAS/): landing única con servicios, galería de trabajos, casos antes/después y preguntas frecuentes.
 - [Servicios](https://nexusforgeia.github.io/WHITEMOON-LIMPIEZAS/#servicios): los cinco servicios que presta la empresa.
 - [Nuestro trabajo](https://nexusforgeia.github.io/WHITEMOON-LIMPIEZAS/#proyectos): casos ilustrativos de antes y después.
 - [Preguntas frecuentes](https://nexusforgeia.github.io/WHITEMOON-LIMPIEZAS/#faq): precio, recogida, productos, ácaros y zonas.
@@ -41,7 +41,8 @@ teléfono. El lead se registra y se avisa al equipo al instante.
 ## Aviso sobre esta demo
 
 - [WhiteMoon Agencia IA](https://whitemoon.es/) es la agencia que ha construido esta demo.
-- "Nítido Limpieza" es una marca placeholder, sustituible por la del cliente.
+- La web está a nombre de WhiteMoon, que es la agencia que la ha construido:
+  para un cliente real se sustituiría por su marca.
 - El teléfono (643 199 580), el email (comercial@whitemoon.es) y el mapa de la
   sección de contacto son los reales de WhiteMoon, la agencia que ha hecho la
   demo, no los de una empresa de limpieza. Para un cliente real irían los suyos.

@@ -1,8 +1,8 @@
-# WHITEMOON-LIMPIEZAS — demo "Nítido"
+# WHITEMOON-LIMPIEZAS — demo de limpieza
 
 Landing de captación de una sola página para empresas de limpieza de
 **alfombras, sofás y colchones**, con el agente IA de WhiteMoon.
-Marca placeholder: **Nítido Limpieza**.
+Marca: **WhiteMoon** (la propia agencia).
 
 **En vivo:** https://nexusforgeia.github.io/WHITEMOON-LIMPIEZAS/
 
@@ -129,7 +129,7 @@ así que la falta de un dato nunca bloquea la conversación.
 Al completarse, `lead.js` hace **dos cosas en paralelo**:
 
 1. `INSERT` en `leads_web` (Supabase) con la clave **publicable**, protegida por
-   RLS — `origen='demo-limpiezas'`, `sector='limpieza'`, `empresa='Nítido Limpieza'`.
+   RLS — `origen='demo-limpiezas'`, `sector='limpieza'`, `empresa='WhiteMoon'`.
 2. `POST` a la Edge Function `limpiezas-notify` con
    `{ empresa, nombre, telefono, servicio, zona, mensaje, origen }`, que avisa
    por Telegram.
@@ -166,8 +166,9 @@ que quitar también el nodo `FAQPage` del JSON-LD.
 
 ## Personalizar para un cliente real
 
-1. **Marca** — buscar y reemplazar `Nítido` en `index.html`, `llms.txt` y la
-   constante `EMPRESA` de `assets/js/lead.js`.
+1. **Marca** — buscar y reemplazar `WhiteMoon` en `index.html`, `llms.txt` y la
+   constante `EMPRESA` de `assets/js/lead.js`. Ojo: el emblema del navbar y el
+   enlace a whitemoon.es son el crédito de la agencia, no la marca del cliente.
 2. **Colores** — bloque `:root` de `assets/css/styles.css` y el degradado
    `.hero-heading`.
 3. **Contacto y mapa** — la sección `#contacto` lleva los datos **reales de
