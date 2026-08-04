@@ -109,7 +109,9 @@
       if (filas[0]) filas[0].style.transform = "translateX(" + d + "px)";
       if (filas[1]) filas[1].style.transform = "translateX(" + (-d) + "px)";
     };
-    tareas.push(moverMarquee);
+    /* Con movimiento reducido el marquee se queda quieto en su posición
+       inicial: no se registra su tarea de scroll. */
+    if (!reduced) tareas.push(moverMarquee);
     moverMarquee();
   }
 
@@ -186,9 +188,45 @@
 
   /* ------------------------------------------------------- listeners --- */
 
-  if (tareas.length && !reduced) {
+  /*
+   * Antes esto iba condicionado a !reduced, así que con movimiento reducido
+   * no se registraba ningún listener. Ahora la barra fija necesita el suyo,
+   * y las tareas puramente decorativas ya se filtran una a una al añadirlas.
+   */
+  if (tareas.length) {
     window.addEventListener("scroll", alScroll, { passive: true });
     window.addEventListener("resize", alScroll, { passive: true });
+    alScroll();
+  }
+
+  /* ----------------------------------------- Barra fija --- */
+  /*
+   * Dos cosas:
+   *  a) publica la altura REAL de la barra en --nav-h, que el CSS usa para
+   *     el hueco del hero y para el scroll-margin-top de las anclas. Así el
+   *     valor sigue siendo correcto en cualquier breakpoint.
+   *  b) añade .scrolled pasados 40px, reusando el despachador de scroll ya
+   *     existente (un solo listener, agrupado en rAF).
+   */
+  var nav = document.querySelector(".nav");
+  if (nav) {
+    var medirNav = function () {
+      var alto = Math.round(nav.getBoundingClientRect().height);
+      if (alto) document.documentElement.style.setProperty("--nav-h", alto + "px");
+    };
+    medirNav();
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(medirNav).observe(nav);
+    } else {
+      window.addEventListener("resize", medirNav, { passive: true });
+    }
+    /* La fuente Kanit cambia la altura del texto al cargar */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medirNav);
+
+    tareas.push(function () {
+      nav.classList.toggle("scrolled", window.scrollY > 40);
+    });
   }
 
   /* ------------------------------- Logo: volver arriba --- */
