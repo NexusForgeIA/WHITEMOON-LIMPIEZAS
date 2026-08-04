@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 1300" width="1040" height="1300" role="img" aria-label="Placeholder de la imagen principal">
+<defs>
+<radialGradient id="halo" cx="50%" cy="46%" r="52%">
+<stop offset="0%" stop-color="#B600A8" stop-opacity=".5"/>
+<stop offset="55%" stop-color="#7621B0" stop-opacity=".18"/>
+<stop offset="100%" stop-color="#7621B0" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="txt" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#646973"/><stop offset="100%" stop-color="#BBCCD7"/>
+</linearGradient>
+<linearGradient id="cuerpo" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#1b1b22"/>
+<stop offset="55%" stop-color="#12121a"/>
+<stop offset="100%" stop-color="#0C0C0C"/>
+</linearGradient>
+<clipPath id="silueta">
+<path d="M520 130c118 0 196 62 196 158 0 58-26 96-26 140 0 40 74 78 74 196v452c0 62-44 94-118 94H394c-74 0-118-32-118-94V624c0-118 74-156 74-196 0-44-26-82-26-140 0-96 78-158 196-158z"/>
+</clipPath>
+</defs>
+
+<!-- Fondo transparente a propósito: el sujeto va recortado sobre #0C0C0C,
+     igual que hará la foto real de producto. -->
+<ellipse cx="520" cy="600" rx="470" ry="470" fill="url(#halo)"/>
+
+<g clip-path="url(#silueta)">
+<rect x="240" y="100" width="560" height="1090" fill="url(#cuerpo)"/>
+<path d="M240 100 800 660v120L240 220z" fill="#ffffff" opacity=".05"/>
+<path d="M240 420 800 980v90L240 510z" fill="#ffffff" opacity=".035"/>
+</g>
+<path d="M520 130c118 0 196 62 196 158 0 58-26 96-26 140 0 40 74 78 74 196v452c0 62-44 94-118 94H394c-74 0-118-32-118-94V624c0-118 74-156 74-196 0-44-26-82-26-140 0-96 78-158 196-158z"
+ fill="none" stroke="#D7E2EA" stroke-width="2.5" opacity=".3"/>
+
+<text x="520" y="700" text-anchor="middle" font-family="Kanit, system-ui, sans-serif"
+ font-size="46" font-weight="700" letter-spacing=".05em" fill="url(#txt)">IMG_HERO</text>
+<text x="520" y="748" text-anchor="middle" font-family="Kanit, system-ui, sans-serif"
+ font-size="24" font-weight="300" letter-spacing=".14em" fill="#D7E2EA" opacity=".45">SUSTITUIR POR IMAGEN REAL</text>
+</svg>

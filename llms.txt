@@ -1,0 +1,48 @@
+# Nítido Limpieza
+
+> Servicio de limpieza profesional de alfombras, moquetas, sofás, tapicerías
+> y colchones en el noroeste de Madrid, con recogida y entrega a domicilio
+> sin coste. Es una DEMO de WhiteMoon Agencia IA con marca de ejemplo: no es
+> una empresa real y no contiene reseñas, años de experiencia ni clientes.
+
+## Páginas
+
+- [Nítido — Limpieza profesional](https://nexusforgeia.github.io/WHITEMOON-LIMPIEZAS/): landing única con servicios, galería de trabajos, casos antes/después y preguntas frecuentes.
+- [Servicios](https://nexusforgeia.github.io/WHITEMOON-LIMPIEZAS/#servicios): los cinco servicios que presta la empresa.
+- [Nuestro trabajo](https://nexusforgeia.github.io/WHITEMOON-LIMPIEZAS/#proyectos): casos ilustrativos de antes y después.
+- [Preguntas frecuentes](https://nexusforgeia.github.io/WHITEMOON-LIMPIEZAS/#faq): precio, recogida, productos, ácaros y zonas.
+- [Contacto](https://nexusforgeia.github.io/WHITEMOON-LIMPIEZAS/#contacto): acceso al agente de presupuesto.
+
+## Servicios
+
+- Alfombras y moquetas: lavado en profundidad que revive colores y elimina manchas, ácaros y olores, tratando cada fibra según su material.
+- Sofás y tapicerías: limpieza con inyección-extracción que retira manchas y bacterias sin dañar el tejido.
+- Colchones: higienización antiácaros, indicada cuando hay alergias en casa.
+- Hoteles y oficinas: servicio para grandes superficies y empresas, con planificación adaptada.
+- Recogida y entrega: sin coste dentro de la zona de servicio.
+
+## Zona de cobertura
+
+Las Rozas de Madrid, Majadahonda, Pozuelo de Alarcón, Boadilla del Monte
+y Torrelodones.
+
+## Precio
+
+No hay tarifa pública: el importe depende del tamaño de la pieza, del tipo de
+tejido y del nivel de suciedad. El presupuesto es cerrado y sin compromiso, y
+se comunica antes de empezar el trabajo.
+
+## Agente IA
+
+La web incluye a Nita, un agente de presupuesto que pregunta por el servicio,
+el número de piezas o el tamaño, el nivel de suciedad, la zona, el nombre y el
+teléfono. El lead se registra y se avisa al equipo al instante.
+
+## Aviso sobre esta demo
+
+- [WhiteMoon Agencia IA](https://whitemoon.es/) es la agencia que ha construido esta demo.
+- "Nítido Limpieza" es una marca placeholder, sustituible por la del cliente.
+- El teléfono y el WhatsApp que aparecen son números de ejemplo (600 000 000).
+- Todas las imágenes son placeholders marcados, pendientes de sustituir por
+  fotos reales de los trabajos de la empresa.
+- Los casos de "Nuestro trabajo" son ejemplos ilustrativos, no clientes reales.
