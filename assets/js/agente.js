@@ -1,5 +1,5 @@
 /*
- * agente.js — Nita, agente de presupuesto de Nítido Limpieza.
+ * agente.js — Nita, agente de presupuesto de WhiteMoon.
  *
  * Flujo guiado: servicio -> detalle (piezas/tamaño) -> suciedad -> zona ->
  * nombre -> teléfono -> cierre. Máximo 3 frases por respuesta, una pregunta
@@ -13,9 +13,9 @@
  */
 (function () {
   "use strict";
-  if (window.NitidoAgente) return;
+  if (window.WhiteMoonAgente) return;
 
-  var EMPRESA = (window.NitidoLead && window.NitidoLead.empresa) || "Nítido Limpieza";
+  var EMPRESA = (window.WhiteMoonLead && window.WhiteMoonLead.empresa) || "WhiteMoon";
 
   var BG   = "#0C0C0C";
   var INK  = "#D7E2EA";
@@ -359,8 +359,8 @@
     }
 
     if (step === "telefono") {
-      var digits = window.NitidoLead
-        ? window.NitidoLead.normalizaTelefono(val)
+      var digits = window.WhiteMoonLead
+        ? window.WhiteMoonLead.normalizaTelefono(val)
         : val.replace(/[^\d]/g, "");
       if (!digits) { showErr("Necesito un teléfono válido de 9 dígitos."); return; }
       lead.telefono = digits;
@@ -378,7 +378,7 @@
   }
 
   function submitLead() {
-    if (!window.NitidoLead) {
+    if (!window.WhiteMoonLead) {
       console.warn("[Nita] lead.js no está cargado: el lead no se envía.");
       return;
     }
@@ -386,7 +386,7 @@
     var mensaje = [detalles || "Sin detalle", lead.zona ? "Zona: " + lead.zona : ""]
       .filter(Boolean).join(" · ");
 
-    return window.NitidoLead.send({
+    return window.WhiteMoonLead.send({
       nombre: lead.nombre,
       telefono: lead.telefono,
       servicio: lead.servicio,
@@ -395,7 +395,7 @@
     });
   }
 
-  window.NitidoAgente = { open: open, close: close };
+  window.WhiteMoonAgente = { open: open, close: close };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", build);

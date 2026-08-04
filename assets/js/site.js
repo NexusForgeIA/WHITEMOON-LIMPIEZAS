@@ -1,5 +1,5 @@
 /*
- * site.js — efectos de la landing Nítido. Vanilla, sin dependencias.
+ * site.js — efectos de la landing WhiteMoon. Vanilla, sin dependencias.
  *
  *  1. Reveal     IntersectionObserver, once, margen 50px -> clase .in
  *  2. Magnet     la imagen del hero sigue al cursor a 1/3 de distancia
@@ -197,7 +197,7 @@
     var t = e.target.closest("[data-agente]");
     if (!t) return;
     e.preventDefault();
-    if (window.NitidoAgente) window.NitidoAgente.open();
+    if (window.WhiteMoonAgente) window.WhiteMoonAgente.open();
   });
 
   /* ------------------------- FAQ: solo una abierta a la vez --- */
