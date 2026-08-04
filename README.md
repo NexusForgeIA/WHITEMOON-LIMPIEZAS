@@ -170,8 +170,10 @@ que quitar también el nodo `FAQPage` del JSON-LD.
    constante `EMPRESA` de `assets/js/lead.js`.
 2. **Colores** — bloque `:root` de `assets/css/styles.css` y el degradado
    `.hero-heading`.
-3. **Teléfono y WhatsApp** — placeholders `600 000 000` / `wa.me/34600000000`,
-   marcados con un comentario `<!-- PLACEHOLDER -->`.
+3. **Contacto y mapa** — la sección `#contacto` lleva los datos **reales de
+   WhiteMoon** (643 199 580, `comercial@whitemoon.es`, Majadahonda) para que los
+   enlaces se puedan probar. Hay que sustituir el `tel:`, el `mailto:`, el
+   `wa.me/` y las coordenadas del `<iframe>` del mapa por los del cliente.
 4. **Dominio** — sustituir `https://nexusforgeia.github.io/WHITEMOON-LIMPIEZAS/`
    en canonical, og:url, JSON-LD, `sitemap.xml`, `robots.txt` y `llms.txt`.
 5. **Zonas** — `areaServed` del JSON-LD, el FAQ, `llms.txt` y la constante

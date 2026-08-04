@@ -464,29 +464,96 @@
   <!-- ================================================= CONTACTO ===== -->
   <section class="contact" id="contacto">
     <div class="contact__in">
-      <div>
-        <h2 class="hero-heading" data-rv style="--ry:30px">Hablamos</h2>
+
+      <div class="contact__col">
+        <h2 class="hero-heading" data-rv style="--ry:30px">Contacto</h2>
         <p data-rv style="--ry:20px; --rdelay:.1s">
           Cuéntale al agente qué necesitas limpiar y en qué zona estás. Te
           respondemos con un precio cerrado, sin compromiso.
         </p>
 
-        <div class="slot" data-rv style="--ry:20px; --rdelay:.2s">
-          <b>Hueco reservado</b>
-          <p>
-            Las fotos de esta demo son imágenes de stock de limpieza, no trabajos
-            de una empresa concreta, y los casos de "Nuestro trabajo" son ejemplos
-            ilustrativos. Aquí irían las fotos reales, las reseñas, la dirección y
-            los datos fiscales. En esta demo no se inventan.
-          </p>
+        <div class="contact__cta" data-rv style="--ry:20px; --rdelay:.15s">
+          <button class="btn btn--primary" type="button" data-agente>Pide presupuesto</button>
+        </div>
+
+        <!--
+          Datos reales de WhiteMoon, la agencia que ha hecho la demo. Van
+          etiquetados como tales para que no se confundan con los de la marca
+          de ejemplo "Nítido Limpieza".
+        -->
+        <div class="contact__card" data-rv style="--ry:20px; --rdelay:.2s">
+          <p class="contact__tag">WhiteMoon · agencia que ha creado esta demo</p>
+
+          <ul class="contact__data">
+            <li>
+              <span class="contact__ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6.3 3h3l1.5 4-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.3 5.2 2 2 0 0 1 6.3 3z"/>
+                </svg>
+              </span>
+              <span class="contact__val">
+                <a href="tel:+34643199580">643 199 580</a>
+                <span>Teléfono y WhatsApp</span>
+              </span>
+            </li>
+
+            <li>
+              <span class="contact__ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>
+                </svg>
+              </span>
+              <span class="contact__val">
+                <a href="mailto:comercial@whitemoon.es">comercial@whitemoon.es</a>
+                <span>Email</span>
+              </span>
+            </li>
+
+            <li>
+              <span class="contact__ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>
+                </svg>
+              </span>
+              <span class="contact__val">
+                <a href="https://maps.google.com/maps?q=WhiteMoon+Agencia+IA+Majadahonda" target="_blank" rel="noopener">Majadahonda, Madrid</a>
+                <span>Ubicación</span>
+              </span>
+            </li>
+          </ul>
+
+          <a class="btn btn--ghost contact__wa" href="https://wa.me/34643199580"
+             target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 21l2.2-5.4A8.4 8.4 0 1 1 21 11.5z"/>
+              <path d="M8.6 9.2c0 3.4 2.8 6.2 6.2 6.2l1.1-1.6-2-1-1 .9a5 5 0 0 1-2.6-2.6l.9-1-1-2-1.6 1.1z" fill="currentColor" stroke="none"/>
+            </svg>
+            Escríbenos por WhatsApp
+          </a>
         </div>
       </div>
 
-      <div class="contact__ways" data-rv style="--ry:20px; --rdelay:.15s">
-        <button class="btn btn--primary" type="button" data-agente>Pide presupuesto</button>
-        <!-- PLACEHOLDER: sustituir por los datos reales del cliente -->
-        <a href="tel:+34600000000">600 000 000 · teléfono de ejemplo</a>
-        <a href="https://wa.me/34600000000" rel="noopener">WhatsApp de ejemplo</a>
+      <div class="contact__map" data-rv style="--ry:24px; --rdelay:.25s">
+        <iframe
+          src="https://maps.google.com/maps?q=40.4737104,-3.8715623&amp;z=16&amp;output=embed"
+          title="Ubicación en el mapa"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="contact__nota">
+      <div class="slot" data-rv style="--ry:20px; --rdelay:.1s">
+        <b>Hueco reservado</b>
+        <p>
+          El teléfono, el email y el mapa de arriba son los reales de WhiteMoon,
+          la agencia que ha hecho esta demo, para que puedas probar los enlaces.
+          En la web de un cliente real irían sus propios datos, su dirección y su
+          ubicación en el mapa. Las fotos siguen siendo imágenes de stock, no
+          trabajos de una empresa concreta, y los casos de "Nuestro trabajo" son
+          ejemplos ilustrativos: no se inventa nada.
+        </p>
       </div>
     </div>
   </section>
