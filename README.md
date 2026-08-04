@@ -39,22 +39,38 @@ más un bloque **FAQ + Contacto** al final (ver nota abajo).
 
 ---
 
-## Imágenes: sustituir los placeholders
+## Imágenes
 
-Los 35 ficheros de `assets/img/` corresponden uno a uno a los tokens `[IMG_*]`
-del brief. Cada SVG lleva su token rotulado encima, y en el HTML hay un
-comentario `<!-- [IMG_XXX] -->` justo antes de cada `<img>`.
+Las 35 fotos vienen de **Unsplash** (licencia libre), servidas desde
+`images.unsplash.com` con parámetros de tamaño. En el HTML hay un comentario
+`<!-- [IMG_XXX] -->` justo antes de cada `<img>` para localizar cada hueco.
 
-| Token | Fichero | Tamaño declarado |
+| Token | Foto | Parámetros |
 |---|---|---|
-| `[IMG_HERO]` | `img-hero.svg` | 1040×1300 |
-| `[IMG_MARQUEE_1..21]` | `marquee-01.svg` … `marquee-21.svg` | 420×270 (render) |
-| `[IMG_DECO_1..4]` | `deco-1.svg` … `deco-4.svg` | 440×440 |
-| `[IMG_P1_A/B/C]` | `p1-a.svg` `p1-b.svg` `p1-c.svg` | 800×460 · 800×620 · 1000×1180 |
-| `[IMG_P2_*]`, `[IMG_P3_*]` | `p2-*.svg`, `p3-*.svg` | idem |
+| `[IMG_HERO]` | A · aspirando tapicería | `w=1040` → 1040×693 |
+| `[IMG_MARQUEE_1..21]` | A→L en bucle | `w=840&h=540&fit=crop` |
+| `[IMG_DECO_1..4]` | H, C, J, I | `w=440&h=440&fit=crop` |
+| `[IMG_P1_A/B/C]` | B, D, E | `w=1000&fit=crop` |
+| `[IMG_P2_A/B/C]` | A, G, F | `w=1000&fit=crop` |
+| `[IMG_P3_A/B/C]` | C, I, J | `w=1000&fit=crop` |
 
-Al sustituirlas, mantén `width`/`height` declarados (evita saltos de layout) y
-`loading="lazy"` en todo lo que no sea el hero.
+Todas con `width`/`height` **reales** declarados (evita saltos de layout) y
+`loading="lazy"` salvo el hero. Los `alt` describen lo que la foto muestra de
+verdad, no el hueco que ocupa.
+
+**Son fotos de stock genéricas de limpieza, no trabajos de una empresa
+concreta.** Al personalizar para un cliente real hay que sustituirlas por sus
+propias fotos — sobre todo las tres cards de "Nuestro trabajo", cuyas imágenes
+no son pares reales de antes y después. Está declarado en el bloque *Hueco
+reservado* de la web y en `llms.txt`.
+
+### Decoraciones de "Sobre nosotros"
+
+El diseño original pedía recortes 3D con fondo transparente. Con fotos
+rectangulares de stock chocaban con el titular y rompían la paleta, así que se
+recortan en círculo, se desaturan y bajan a `opacity: .38` hasta que leen como
+textura de fondo (`.about__deco` en el CSS). Para quitarlas del todo, borra los
+cuatro bloques `.about__deco` del HTML.
 
 ---
 
