@@ -173,14 +173,16 @@
 <div class="wrapper">
 
   <!-- =================================================== 1. HERO ===== -->
-  <header class="hero">
+  <header class="hero" id="top">
 
     <nav class="nav" aria-label="Navegación principal"
          data-rv style="--ry:-20px; --rdelay:0s">
 
-      <!-- Crédito de portfolio: el emblema lleva el alt, y el wordmark de al
-           lado va aria-hidden para que un lector no diga "WhiteMoon" dos veces. -->
-      <a class="wm" href="https://whitemoon.es" target="_blank" rel="noopener">
+      <!-- Logo de la marca: vuelve al inicio de ESTA web. Se usa "#top" y no
+           "/" porque en GitHub Pages la raíz sale del subdirectorio del repo.
+           El emblema lleva el alt, y el wordmark de al lado va aria-hidden
+           para que un lector no diga "WhiteMoon" dos veces. -->
+      <a class="wm" href="#top">
         <picture>
           <source srcset="assets/img/whitemoon-logo.webp" type="image/webp">
           <img src="assets/img/whitemoon-logo.png" width="119" height="124" alt="WhiteMoon">

@@ -191,6 +191,23 @@
     window.addEventListener("resize", alScroll, { passive: true });
   }
 
+  /* ------------------------------- Logo: volver arriba --- */
+  /*
+   * El href="#top" ya funciona sin JS, pero con el fragmento ya puesto en la
+   * URL un segundo clic puede no hacer nada. Esto lo vuelve determinista y
+   * deja la URL limpia, sin "#top" colgando.
+   */
+  var logo = document.querySelector('.wm[href="#top"]');
+  if (logo) {
+    logo.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+      if (history.replaceState) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    });
+  }
+
   /* --------------------------------- CTAs que abren el agente IA --- */
 
   document.addEventListener("click", function (e) {
