@@ -43,6 +43,7 @@ teléfono. El lead se registra y se avisa al equipo al instante.
 - [WhiteMoon Agencia IA](https://whitemoon.es/) es la agencia que ha construido esta demo.
 - "Nítido Limpieza" es una marca placeholder, sustituible por la del cliente.
 - El teléfono y el WhatsApp que aparecen son números de ejemplo (600 000 000).
-- Todas las imágenes son placeholders marcados, pendientes de sustituir por
-  fotos reales de los trabajos de la empresa.
-- Los casos de "Nuestro trabajo" son ejemplos ilustrativos, no clientes reales.
+- Las fotografías son imágenes de stock de Unsplash sobre limpieza en general,
+  no trabajos realizados por una empresa concreta.
+- Los casos de "Nuestro trabajo" son ejemplos ilustrativos, no clientes reales,
+  y sus imágenes no son pares reales de antes y después.

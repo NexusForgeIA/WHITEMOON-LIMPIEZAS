@@ -207,7 +207,14 @@ ul { list-style: none; }
   width: 280px;
   pointer-events: none;
 }
-.hero__img img { width: 100%; height: auto; }
+/* Radio grande: la foto del hero es un rectángulo, no un recorte con
+   fondo transparente, y sin esquinas redondeadas choca con el titular. */
+.hero__img img {
+  width: 100%;
+  height: auto;
+  border-radius: 40px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+}
 
 /* Magnet: la transición se conmuta desde JS al entrar/salir del radio */
 .magnet { will-change: transform; }
@@ -249,13 +256,27 @@ ul { list-style: none; }
   position: relative;
 }
 
+/*
+ * Props decorativos de las esquinas. El diseño original pedía recortes 3D
+ * con fondo transparente; con fotos rectangulares de stock hay que
+ * adaptarlas o compiten con el titular: se recortan en círculo, se
+ * desaturan y se bajan de opacidad hasta que leen como textura de fondo.
+ * Para quitarlas del todo, borra los cuatro bloques .about__deco del HTML.
+ */
 .about__deco {
   position: absolute;
   pointer-events: none;
   user-select: none;
-  opacity: .85;
+  opacity: .38;
 }
-.about__deco img { width: 100%; height: auto; }
+.about__deco img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: grayscale(.85) brightness(.72);
+}
 .deco-tl { top: 4%; left: 1%; width: 120px; }
 .deco-bl { bottom: 8%; left: 3%; width: 100px; }
 .deco-tr { top: 4%; right: 1%; width: 120px; }
